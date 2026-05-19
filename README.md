@@ -71,24 +71,30 @@ A separate backend service acting as a mock bank server for:
 
 # 📸 Screenshots
 
+## Home Page
+![Home Page](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/HomePage.png)
+
 ## User Dashboard
-![Dashboard](./screenshots/dashboard.png)
+![Dashboard](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/Dashboard.png)
 
 ## Transfer Page
-![Transfer](./screenshots/transfer.png)
+![Transfer](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/HomePage.png)
 
-## Transactions
-![Transactions](./screenshots/transactions.png)
+## Withdrawal
+![Transactions](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/Transaction.png)
 
 ## Deposit Flow
-![Deposit](./screenshots/deposit.png)
+![Deposit](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/Deposit.png)
+
+## Transaction
+![Deposit](https://github.com/JayBhende05/Monexo-/blob/main/screenshots/Transaction.png)
 
 ---
 
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/your-username/monexo.git
+git clone https://github.com/JayBhende05/Monexo-.git
 
 cd monexo
 
