@@ -1,58 +1,121 @@
-# Turborepo Tailwind CSS starter
+# Monexo 💸
 
-This Turborepo starter is maintained by the Turborepo core team.
+Monexo is a fintech wallet application built using **Turborepo** with separate apps for Users and Merchants.  
+It allows users to deposit, withdraw, and transfer money while maintaining safe transaction handling using Prisma transactions.
 
-## Using this example
+---
 
-Run the following command:
+## 🚀 Features
 
-```sh
-npx create-turbo@latest -e with-tailwind
+### 👤 User App
+- Login using credentials
+- Dashboard with:
+  - Home
+  - Transfer
+  - Transactions
+- Wallet balance management
+- Deposit money
+- Withdraw money
+- Transfer money to another user using mobile number
+- View all transaction history
+
+### 🏪 Merchant App
+- Google Authentication login
+- Separate merchant dashboard
+
+### 🏦 Bank Handler Backend
+A separate backend service acting as a mock bank server for:
+- Processing deposits
+- Processing withdrawals
+- Updating balances safely
+
+---
+
+## 💳 Deposit Flow
+
+1. User enters card details and amount
+2. Request goes to Bank Handler
+3. `prisma.$transaction()` safely updates balance
+4. Updated balance appears in dashboard
+
+---
+
+## 💸 Withdrawal Flow
+
+1. User enters withdrawal amount
+2. Balance validation happens
+3. Amount moves to locked balance
+4. Bank Handler processes request
+5. Final amount gets deducted from wallet
+
+---
+
+## 🔄 Transfer Flow
+
+- User enters recipient mobile number
+- Amount is transferred instantly
+- Transaction is recorded in history
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Next.js, React, Tailwind CSS
+- **Backend:** Node.js, Express.js
+- **Database:** PostgreSQL (Supabase)
+- **ORM:** Prisma
+- **Monorepo:** Turborepo
+- **Authentication:** Credentials + Google OAuth
+
+---
+
+# 📸 Screenshots
+
+## User Dashboard
+![Dashboard](./screenshots/dashboard.png)
+
+## Transfer Page
+![Transfer](./screenshots/transfer.png)
+
+## Transactions
+![Transactions](./screenshots/transactions.png)
+
+## Deposit Flow
+![Deposit](./screenshots/deposit.png)
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/your-username/monexo.git
+
+cd monexo
+
+npm install
 ```
 
-## What's inside?
+---
 
-This Turborepo includes the following packages/apps:
+## ▶️ Run Project
 
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `web`: another [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `ui`: a stub React component library with [Tailwind CSS](https://tailwindcss.com/) shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Building packages/ui
-
-This example is set up to produce compiled styles for `ui` components into the `dist` directory. The component `.tsx` files are consumed by the Next.js apps directly using `transpilePackages` in `next.config.ts`. This was chosen for several reasons:
-
-- Make sharing one `tailwind.config.ts` to apps and packages as easy as possible.
-- Make package compilation simple by only depending on the Next.js Compiler and `tailwindcss`.
-- Ensure Tailwind classes do not overwrite each other. The `ui` package uses a `ui-` prefix for it's classes.
-- Maintain clear package export boundaries.
-
-Another option is to consume `packages/ui` directly from source without building. If using this option, you will need to update the `tailwind.config.ts` in your apps to be aware of your package locations, so it can find all usages of the `tailwindcss` class names for CSS compilation.
-
-For example, in [tailwind.config.ts](packages/tailwind-config/tailwind.config.ts):
-
-```js
-  content: [
-    // app content
-    `src/**/*.{js,ts,jsx,tsx}`,
-    // include packages if not transpiling
-    "../../packages/ui/*.{js,ts,jsx,tsx}",
-  ],
+```bash
+npm run dev
 ```
 
-If you choose this strategy, you can remove the `tailwindcss` and `autoprefixer` dependencies from the `ui` package.
+---
 
-### Utilities
+## 📌 Environment Variables
 
-This Turborepo has some additional tools already setup for you:
+```env
+DATABASE_URL=
+NEXTAUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
 
-- [Tailwind CSS](https://tailwindcss.com/) for styles
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+---
+
+## 👨‍💻 Author
+
+Developed as a full-stack fintech wallet project using modern monorepo architecture.
