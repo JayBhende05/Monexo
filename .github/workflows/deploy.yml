@@ -28,6 +28,8 @@ jobs:
         file: ./docker/Dockerfile.userApp
         push: true
         tags: jaybhende05/monexo:latest
+        build-args: |
+          DATABASE_URL=${{ secrets.DATABASE_URL }}
 
     - name: Verify Pushed Image
       run: docker pull jaybhende05/monexo:latest
