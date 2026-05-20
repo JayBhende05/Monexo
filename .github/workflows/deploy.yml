@@ -44,4 +44,4 @@ jobs:
           sudo docker pull jaybhende05/monexo:latest
           sudo docker stop monexo || true
           sudo docker rm monexo || true
-          sudo docker run -d --name monexo -p 3005:3000 jaybhende05/monexo:latest
+          sudo docker run -d --name monexo -p 3005:3001 jaybhende05/monexo:latest
