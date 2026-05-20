@@ -3,31 +3,43 @@ name: Build and Deploy to Docker Hub
 on:
   push:
     branches:
-      - main
+      - master  # Adjusted to trigger on pushes to master
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check Out Repo
-        uses: actions/checkout@v4
+    - name: Check Out Repo
+      uses: actions/checkout@v2
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
+    - name: Prepare Dockerfile
+      run: cp ./docker/Dockerfile.userApp ./Dockerfile
 
-      - name: Build and Push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          file: ./docker/DockerFile.userApp
-          push: true
-          tags: jaybhende05/monexo:latest
-          build-args: |
-            DATABASE_URL=${{ secrets.DATABASE_URL }}
+    - name: Log in to Docker Hub
+      uses: docker/login-action@v1
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Verify Pushed Image
-        run: docker pull jaybhende05/monexo:latest
+    - name: Build and Push Docker image
+      uses: docker/build-push-action@v2
+      with:
+        context: .
+        file: ./docker/Dockerfile.userApp
+        push: true
+        tags: jaybhende05/monexo:latest
+
+    - name: Verify Pushed Image
+      run: docker pull jaybhende05/monexo:latest
+
+    - name: Deploy to EC2
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          sudo docker pull jaybhende05/monexo:latest
+          sudo docker stop monexo || true
+          sudo docker rm monexo || true
+          sudo docker run -d --name monexo -p 3005:3000 jaybhende05/monexo:latest
