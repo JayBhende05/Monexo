@@ -27,6 +27,7 @@ jobs:
         context: .
         file: ./docker/Dockerfile.userApp
         push: true
+        no-cache: true
         tags: jaybhende05/monexo:latest
         build-args: |
           DATABASE_URL=${{ secrets.DATABASE_URL }}
