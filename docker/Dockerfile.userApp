@@ -2,9 +2,6 @@ FROM node:20-alpine
 
 WORKDIR /usr/src/app
 
-ARG DATABASE_URL
-ENV DATABASE_URL=$DATABASE_URL
-
 # Copy only dependency files first (better caching)
 COPY package.json package-lock.json turbo.json tsconfig.json ./
 
@@ -16,9 +13,9 @@ RUN npm ci
 
 
 # Generate Prisma client (must use npm script)
-RUN npm run db:generate
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npm run db:generate
 
 # Build (you can scope later if using turborepo)
-RUN npm run build
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npm run build
 
 CMD ["npm", "run", "start-user-app"]

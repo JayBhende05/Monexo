@@ -29,20 +29,25 @@ jobs:
         push: true
         no-cache: true
         tags: jaybhende05/monexo:latest
-        build-args: |
-          DATABASE_URL=${{ secrets.DATABASE_URL }}
 
     - name: Verify Pushed Image
       run: docker pull jaybhende05/monexo:latest
 
     - name: Deploy to EC2
       uses: appleboy/ssh-action@master
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
       with:
+        envs: DATABASE_URL,JWT_SECRET,NEXTAUTH_URL
         host: ${{ secrets.SSH_HOST }}
         username: ${{ secrets.SSH_USERNAME }}
         key: ${{ secrets.SSH_KEY }}
         script: |
+          # Stop here, before touching the running container, if a secret is missing
+          : "${DATABASE_URL:?is not set}" "${JWT_SECRET:?is not set}" "${NEXTAUTH_URL:?is not set}"
           sudo docker pull jaybhende05/monexo:latest
           sudo docker stop monexo || true
           sudo docker rm monexo || true
-          sudo docker run -d --name monexo -p 3005:3001 jaybhende05/monexo:latest
+          sudo docker run -d --name monexo -p 3005:3001 -e DATABASE_URL="$DATABASE_URL" -e JWT_SECRET="$JWT_SECRET" -e NEXTAUTH_URL="$NEXTAUTH_URL" jaybhende05/monexo:latest
